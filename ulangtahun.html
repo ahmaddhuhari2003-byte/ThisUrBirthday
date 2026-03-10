@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday!</title>
+    <!-- Import Font Lucu dari Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- CSS STYLING --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Poppins', sans-serif;
+            /* Background Gradient Aesthetic yang Bergerak */
+            background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #fad0c4, #a18cd1);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            overflow: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Container Kartu Utama */
+        .card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            position: relative;
+            z-index: 10;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* Judul */
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: #ff6b6b;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 0px #fff;
+        }
+
+        /* Area Foto (Polaroid Style) */
+        .photo-container {
+            position: relative;
+            height: 250px;
+            margin: 20px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .polaroid {
+            background: white;
+            padding: 10px 10px 30px 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            position: absolute;
+            transition: all 0.5s ease;
+            transform-origin: center;
+        }
+
+        .polaroid img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 2px;
+        }
+
+        /* Posisi Foto 1 (Tengah) */
+        .polaroid:nth-child(1) {
+            z-index: 3;
+            transform: rotate(0deg) scale(1.1);
+            width: 180px;
+        }
+
+        /* Posisi Foto 2 (Kiri) */
+        .polaroid:nth-child(2) {
+            z-index: 2;
+            transform: rotate(-15deg) translate(-40px, 20px);
+            width: 160px;
+            opacity: 0.9;
+        }
+
+        /* Posisi Foto 3 (Kanan) */
+        .polaroid:nth-child(3) {
+            z-index: 1;
+            transform: rotate(15deg) translate(40px, 20px);
+            width: 160px;
+            opacity: 0.9;
+        }
+
+        /* Teks Ucapan */
+        .message {
+            color: #555;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-top: 20px;
+        }
+
+        .highlight {
+            color: #ff6b6b;
+            font-weight: bold;
+        }
+
+        /* Tombol Musik */
+        .music-btn {
+            margin-top: 20px;
+            background: #ff9a9e;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            color: white;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.8rem;
+            transition: transform 0.2s;
+        }
+        
+        .music-btn:hover {
+            transform: scale(1.05);
+            background: #ff6b6b;
+        }
+
+        /* Confetti Canvas */
+        #confetti {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Canvas untuk Confetti -->
+    <canvas id="confetti"></canvas>
+
+    <div class="card">
+        <h1>Happy Birthday!</h1>
+        
+        <div class="photo-container">
+            <!-- FOTO 1: Ganti src dengan link foto utama -->
+            <div class="polaroid">
+                <img src="foto1.jpg" alt="Foto 1">
+            </div>
+            
+            <!-- FOTO 2: Ganti src dengan link foto kedua -->
+            <div class="polaroid">
+                <img src="foto2.jpg" alt="Foto 2">
+            </div>
+
+            <!-- FOTO 3: Ganti src dengan link foto ketiga -->
+            <div class="polaroid">
+                <img src="foto3.jpg" alt="Foto 3">
+            </div>
+        </div>
+
+        <div class="message">
+            <p>Selamat ulang tahun mawar cantik, wanita spesial kedua setelah mama ari🎂</p>
+            <p>Semoga di usia yang baru ini kamu semakin <span class="highlight">cantik</span>, sehat selalu, dan semua impianmu tercapai. dan selalu menjadi wanita favorit ari setiap saat hehe...</p>
+            <p>Terima kasih sudah hadir dalam kehidupan ari yg buat ari jadi lebih semangat menjalani hari-harinya, maaf ya mawar baru bisa ngucapin lewat ginian semoga tahun depan kita masih bersama yaa.. dengan hubungan yg mungkin bukan sebagai teman lagi tapi orang terfavorit dihati. satu hal ari selalu menunggu mawar sampai kapan pun.. Love U Mawarr💐💕</p>
+        </div>
+
+        <!-- Tombol untuk memutar musik (Browser memblokir autoplay) -->
+        <button class="music-btn" onclick="toggleMusic()">🎵 Putar Lagu</button>
+        
+        <!-- Ganti src lagu dengan link lagu favorit dia -->
+        <audio id="bgMusic" loop>
+            <source src="https://open.spotify.com/track/4nTjkWK590oBDcnIxTr1mI?si=qzAPNBQPQqijAks0Zpa-2A" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <script>
+        // --- JAVASCRIPT LOGIC ---
+
+        // 1. Logic Musik
+        const music = document.getElementById('bgMusic');
+        const btn = document.querySelector('.music-btn');
+        let isPlaying = false;
+
+        function toggleMusic() {
+            if (isPlaying) {
+                music.pause();
+                btn.innerHTML = "🎵 Putar Lagu";
+            } else {
+                music.play();
+                btn.innerHTML = "⏸️ Hentikan";
+            }
+            isPlaying = !isPlaying;
+        }
+
+        // 2. Logic Confetti (Efek Kertas Warna Warni)
+        const canvas = document.getElementById('confetti');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const confettiPieces = [];
+        const colors = ['#ff9a9e', '#fad0c4', '#a18cd1', '#fbc2eb', '#8fd3f4'];
+
+        class Confetti {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height - canvas.height;
+                this.size = Math.random() * 10 + 5;
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+                this.speed = Math.random() * 3 + 2;
+                this.angle = Math.random() * 360;
+                this.spin = Math.random() < 0.5 ? -1 : 1;
+            }
+
+            update() {
+                this.y += this.speed;
+                this.angle += this.spin;
+                if (this.y > canvas.height) {
+                    this.y = -20;
+                    this.x = Math.random() * canvas.width;
+                }
+            }
+
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.angle * Math.PI / 180);
+                ctx.fillStyle = this.color;
+                ctx.fillRect(-this.size / 2, -this.size / 2, this.size, this.size);
+                ctx.restore();
+            }
+        }
+
+        // Buat 100 potongan confetti
+        for (let i = 0; i < 100; i++) {
+            confettiPieces.push(new Confetti());
+        }
+
+        function animateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            confettiPieces.forEach(piece => {
+                piece.update();
+                piece.draw();
+            });
+            requestAnimationFrame(animateConfetti);
+        }
+
+        animateConfetti();
+
+        // Resize canvas saat layar berubah
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+</body>
+</html>
